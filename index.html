@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador Prolog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <p class="tag">Logica + Web</p>
+      <h1>Simulador Prolog</h1>
+      <p class="subtitle">Escribe reglas, ejecuta consultas y mira una explicacion simple del proceso.</p>
+    </header>
+
+    <section class="panel">
+      <label for="codigo">Base de conocimiento</label>
+      <textarea id="codigo" rows="10" spellcheck="false">progenitor(juan, maria).
+progenitor(maria, luis).
+
+abuelo(X,Y) :- progenitor(X,Z), progenitor(Z,Y).</textarea>
+    </section>
+
+    <section class="panel">
+      <label for="query">Consulta</label>
+      <input id="query" placeholder="Ej: abuelo(juan, luis)" />
+
+      <div class="acciones">
+        <button onclick="setQuery('abuelo(juan, luis)')">Abuelo</button>
+        <button onclick="setQuery('progenitor(juan, maria)')">Progenitor</button>
+        <button class="primary" onclick="ejecutar()">Ejecutar</button>
+        <button class="ghost" onclick="mostrarPasosDemo()">Ver pasos demo</button>
+      </div>
+    </section>
+
+    <section class="panel resultado">
+      <h2>Resultado</h2>
+      <div id="resultado">Listo para ejecutar.</div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/tau-prolog"></script>
+  <script src="script.js"></script>
+</body>
+</html>
